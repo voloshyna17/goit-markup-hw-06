@@ -1,0 +1,101 @@
+/* ==========================================================================
+   MOBILE DESIGN (Базові стилі від 320px)
+   ========================================================================== */
+
+.features-list {
+    display: flex;
+    flex-direction: column;
+    gap: 72px;
+}
+
+/* На мобільних ховаємо контейнери з іконками за макетом адаптиву */
+.features-icon-container {
+    display: none;
+}
+
+.features-icon {
+    width: 64px;
+    height: 64px;
+}
+
+.features-subtitle {
+    font-weight: 700;
+    font-size: 36px;
+    line-height: 1.11;
+    letter-spacing: 0.02em;
+    color: #2E2F42;
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+.features-text {
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 1.5;
+    letter-spacing: 0.02em;
+    color: #434455;
+}
+
+
+/* ==========================================================================
+   TABLET DESIGN (Від 768px до 1157px)
+   ========================================================================== */
+
+@media screen and (min-width: 768px) {
+    .features-list {
+        flex-direction: row;
+        flex-wrap: wrap;
+        column-gap: 24px;
+        row-gap: 72px;
+    }
+
+    .features-item {
+        /* Дві колонки з урахуванням одного зазору 24px */
+        width: calc((100% - 24px) / 2);
+    }
+
+    .features-subtitle {
+        text-align: left;
+    }
+}
+
+
+/* ==========================================================================
+   DESKTOP DESIGN (Твій перевірений варіант від 1158px)
+   ========================================================================== */
+
+@media screen and (min-width: 1158px) {
+    .features-list {
+        flex-direction: row;
+        flex-wrap: nowrap;
+        gap: 24px;
+    }
+
+    .features-item {
+        /* Твій розрахунок ширини для 4-х елементів у рядку */
+        flex-basis: calc((100% - 3 * 24px) / 4);
+    }
+
+    /* Показуємо блоки з іконками на десктопі */
+    .features-icon-container {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 112px;
+        background-color: #F4F4FD;
+        border: 1px solid #8E8F99;
+        border-radius: 4px;
+        margin-bottom: 8px;
+    }
+
+    .features-subtitle {
+        font-weight: 500;
+        font-size: 20px;
+        line-height: 1.2;
+        text-align: left;
+    }
+
+    .features-text {
+        font-weight: 400;
+    }
+}

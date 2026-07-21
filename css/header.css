@@ -1,0 +1,179 @@
+/* ==========================================================================
+   MOBILE DESIGN (Базові стилі від 320px)
+   ========================================================================== */
+
+.header {
+    border-bottom: 1px solid #E7E9FC;
+    box-shadow: 0px 2px 1px rgba(46, 47, 66, 0.08), 
+                0px 1px 1px rgba(46, 47, 66, 0.16), 
+                0px 1px 6px rgba(46, 47, 66, 0.08);
+}
+
+.header-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    /* ВИПРАВЛЕНО: Вертикальні відступи прибрано звідси за вимогою ментора */
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+.logo-link {
+    font-family: 'Raleway', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 1.17;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: #2E2F42;
+    /* ВИПРАВЛЕНО: Вертикальні відступи перенесені сюди для базового брейкпоінту */
+    padding-top: 16px;
+    padding-bottom: 16px;
+    display: block;
+}
+
+.logo-link span {
+    color: #4D5AE5;
+}
+
+/* Приховуємо навігацію та контакти на мобільних за ТЗ */
+.navigation,
+.contacts {
+    display: none;
+}
+
+/* Стилізація кнопки-бургера для мобільного меню */
+.mobile-menu-open-btn {
+    line-height: 0;
+    background-color: transparent;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+}
+
+.mobile-menu-open-icon {
+    stroke: #2E2F42;
+}
+
+
+/* ==========================================================================
+   TABLET DESIGN (Від 768px до 1157px)
+   ========================================================================== */
+
+@media screen and (min-width: 768px) {
+    .header-container {
+        padding-top: 0;
+        padding-bottom: 0;
+        justify-content: flex-start;
+    }
+
+    /* Ховаємо бургер, показуємо меню */
+    .mobile-menu-open-btn {
+        display: none;
+    }
+
+    .navigation {
+        display: flex;
+        align-items: center;
+        margin-right: auto;
+    }
+
+    .logo-link {
+        margin-right: 120px; /* Планшетний відступ від лого до навігації */
+        /* На планшеті висоту рядка вже регулюють посилання навігації (24px), 
+           тому обнуляємо мобільні падінги, щоб не розпирало хедер */
+        padding-top: 0;
+        padding-bottom: 0;
+    }
+
+    .nav-list {
+        display: flex;
+        gap: 40px;
+    }
+
+    .nav-link {
+        font-weight: 500;
+        font-size: 16px;
+        line-height: 1.5;
+        letter-spacing: 0.02em;
+        color: #2E2F42;
+        padding: 24px 0;
+        display: block;
+        position: relative;
+        transition: color 250ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .nav-link.current {
+        color: #404BBF;
+    }
+
+    .nav-link:hover,
+    .nav-link:focus {
+        color: #404BBF;
+    }
+
+    /* Підкреслення лінії нижнього краю хедера */
+    .nav-link.current::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        bottom: -1px;
+        width: 100%;
+        height: 4px;
+        background-color: #404BBF;
+        border-radius: 2px;
+    }
+
+    /* Показуємо контакти на планшеті стовпчиком */
+    .contacts {
+        display: block;
+        font-style: normal;
+    }
+
+    .contacts-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .contacts-link {
+        font-size: 12px;
+        line-height: 1.17;
+        letter-spacing: 0.04em;
+        color: #434455;
+        display: block;
+        transition: color 250ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .contacts-link:hover,
+    .contacts-link:focus {
+        color: #404BBF;
+    }
+}
+
+
+/* ==========================================================================
+   DESKTOP DESIGN (Від 1158px)
+   ========================================================================== */
+
+@media screen and (min-width: 1158px) {
+    .logo-link {
+        margin-right: 76px;
+        /* На десктопі також залишаємо вирівнювання за рахунок висоти лінків навігації */
+        padding-top: 0;
+        padding-bottom: 0;
+    }
+
+    /* Перебудовуємо контакти назад в один горизонтальний рядок */
+    .contacts-list {
+        flex-direction: row;
+        gap: 40px;
+    }
+
+    .contacts-link {
+        font-size: 16px;
+        line-height: 1.5;
+        letter-spacing: 0.02em;
+        padding: 24px 0;
+    }
+}

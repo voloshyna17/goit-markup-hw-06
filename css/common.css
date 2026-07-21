@@ -1,0 +1,112 @@
+/* Базове скидання */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: #FFFFFF;
+    color: #434455;
+    margin: 0;
+    /* КРИТЕРІЙ ТЗ: Запобігаємо появі горизонтальної смуги прокручування */
+    overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+    margin: 0;
+}
+
+ul,
+ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    background-color: transparent;
+    padding: 0;
+}
+
+/* ==========================================================================
+   АДАПТИВНИЙ ГОЛОВНИЙ КОНТЕЙНЕР (Mobile First)
+   ========================================================================== */
+.container {
+    /* ВИПРАВЛЕНО: Встановили 352px (320px контенту + 16px падінг з кожного боку) за вимогою ментора */
+    max-width: 352px;
+    padding-left: 16px;
+    padding-right: 16px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Точка перелому 768px (Планшет) */
+@media screen and (min-width: 768px) {
+    .container {
+        /* На планшеті залишаємо 768px (або 736px контенту + 32px падінгів) */
+        max-width: 768px;
+    }
+}
+
+/* Точка перелому 1158px (Десктоп) */
+@media screen and (min-width: 1158px) {
+    .container {
+        /* На десктопі 1158px (1128px контенту + 30px падінгів) */
+        max-width: 1158px;
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+}
+
+/* ==========================================================================
+   ЗАГАЛЬНИЙ КЛАС ДЛЯ СЕКЦІЙ
+   ========================================================================== */
+.section {
+    /* На мобільних та планшетах падінги зменшені за макетом */
+    padding-top: 96px;
+    padding-bottom: 96px;
+}
+
+/* На десктопі повертаємо перевірені 120px */
+@media screen and (min-width: 1158px) {
+    .section {
+        padding-top: 120px;
+        padding-bottom: 120px;
+    }
+}
+
+/* Утилітарні класи */
+.visually-hidden,
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    border: 0;
+    padding: 0;
+    white-space: nowrap;
+    clip-path: inset(100%);
+    clip: rect(0 0 0 0);
+    overflow: hidden;
+}

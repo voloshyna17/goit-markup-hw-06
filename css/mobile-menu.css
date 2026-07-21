@@ -1,0 +1,173 @@
+/* ==========================================================================
+   ПОВНОЕКРАННЕ МОБІЛЬНЕ МЕНЮ (Мобільні пристрої до 767px)
+   ========================================================================== */
+
+.mobile-menu-wrapper {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;  /* Займає весь в'юпорт по ширині */
+    height: 100%; /* Займає весь в'юпорт по висоті */
+    background-color: #FFFFFF;
+    z-index: 999;
+    
+    /* Спочатку меню приховано за ТЗ */
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    
+    /* Плавний перехід появи */
+    transition: opacity 250ms cubic-bezier(0.4, 0, 0.2, 1),
+                visibility 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Якщо додати на елемент меню клас is-open, воно з'являється */
+.mobile-menu-wrapper.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.mobile-menu-container {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding-top: 72px; /* ВИПРАВЛЕНО: змінено з 80px на 72px за вимогою ментора */
+    padding-bottom: 40px;
+}
+
+/* Кнопка закриття меню (хрестик) */
+.mobile-menu-close-btn {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #FFFFFF;
+    border: 1px solid rgba(46, 47, 66, 0.1);
+    padding: 0;
+    cursor: pointer;
+    transition: background-color 250ms cubic-bezier(0.4, 0, 0.2, 1),
+                border 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.mobile-menu-close-btn:hover,
+.mobile-menu-close-btn:focus {
+    background-color: #404BBF;
+    border: none;
+}
+
+.mobile-menu-close-icon {
+    fill: #2E2F42;
+    transition: fill 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.mobile-menu-close-btn:hover .mobile-menu-close-icon,
+.mobile-menu-close-btn:focus .mobile-menu-close-icon {
+    fill: #FFFFFF;
+}
+
+/* Навігація в мобільному меню */
+.mobile-navigation {
+    margin-bottom: auto; /* Авто-відступ виштовхує контакти вниз */
+}
+
+.mobile-nav-list {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.mobile-nav-link {
+    font-weight: 700;
+    font-size: 36px;
+    line-height: 1.11;
+    letter-spacing: 0.02em;
+    color: #2E2F42;
+    transition: color 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.mobile-nav-link.current,
+.mobile-nav-link:hover,
+.mobile-nav-link:focus {
+    color: #404BBF;
+}
+
+/* Мобільні контакти */
+.mobile-contacts {
+    font-style: normal;
+    margin-bottom: 48px;
+}
+
+.mobile-contacts-list {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.mobile-contacts-link {
+    font-weight: 500;
+    font-size: 20px;
+    line-height: 1.2;
+    letter-spacing: 0.02em;
+    color: #434455;
+    transition: color 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Акцентний синій номер телефону */
+.mobile-contacts-link.accent {
+    /* ВИПРАВЛЕНО: прибрано великі значення (36px, 700). 
+       Тепер телефон має таку ж типографіку, як і email, але зберігає синій колір */
+    font-weight: 500;
+    font-size: 20px;
+    line-height: 1.2;
+    color: #4D5AE5;
+}
+
+.mobile-contacts-link:hover,
+.mobile-contacts-link:focus {
+    color: #4D5AE5;
+}
+
+/* Мобільні соцмережі */
+.mobile-social-list {
+    display: flex;
+    gap: 40px;
+}
+
+.mobile-social-item {
+    width: 40px;
+    height: 40px;
+}
+
+.mobile-social-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    background-color: #4D5AE5;
+    border-radius: 50%;
+    transition: background-color 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.mobile-social-link:hover,
+.mobile-social-link:focus {
+    background-color: #404BBF;
+}
+
+.mobile-social-icon {
+    fill: #F4F4FD;
+}
+
+/* Приховуємо це мобільне меню на планшетах та десктопах */
+@media screen and (min-width: 768px) {
+    .mobile-menu-wrapper {
+        display: none;
+    }
+}
